@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Next Day Predictor</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      margin-top: 100px;
+    }
+
+    select, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: #00ffcc;
+      cursor: pointer;
+    }
+
+    #output {
+      margin-top: 30px;
+      font-size: 20px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔮 Next Day Predictor</h1>
+
+  <select id="daySelect">
+    <option value="">Select today's day</option>
+    <option>Monday</option>
+    <option>Tuesday</option>
+    <option>Wednesday</option>
+    <option>Thursday</option>
+    <option>Friday</option>
+    <option>Saturday</option>
+    <option>Sunday</option>
+  </select>
+
+  <br>
+
+  <button onclick="predictDay()">Predict Next Day</button>
+
+  <div id="output"></div>
+
+  <script>
+    const messages = [
+      "🔓 Hacking NASA database for data...",
+      "📡 Stabilizing direct connection with GOD...",
+      "🐱 Asking Puchki...",
+      "🌐 Hacking Global Internet...",
+      "⚡ Finally..."
+    ];
+
+    const days = [
+      "Monday", "Tuesday", "Wednesday",
+      "Thursday", "Friday", "Saturday", "Sunday"
+    ];
+
+    function predictDay() {
+      const selectedDay = document.getElementById("daySelect").value;
+      const output = document.getElementById("output");
+
+      if (!selectedDay) {
+        output.innerHTML = "⚠️ Please select a day!";
+        return;
+      }
+
+      let index = 0;
+      output.innerHTML = "";
+
+      function showMessages() {
+        if (index < messages.length) {
+          output.innerHTML = messages[index];
+          index++;
+          setTimeout(showMessages, 2000);
+        } else {
+          let currentIndex = days.indexOf(selectedDay);
+          let nextDay = days[(currentIndex + 1) % 7];
+          output.innerHTML = `🎉 Next day is: <b>${nextDay}</b>`;
+        }
+      }
+
+      showMessages();
+    }
+  </script>
+
+</body>
+</html>
